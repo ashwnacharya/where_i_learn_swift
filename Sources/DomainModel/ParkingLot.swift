@@ -1,9 +1,9 @@
 public class ParkingLot {
-    let floors: FloorCount
+    let floors: PositiveNumber
     private var parkingSpots: [[Car?]]
 
 
-    init(floors: FloorCount, spotsPerFloor: [Int]) throws {
+    init(floors: PositiveNumber, spotsPerFloor: [PositiveNumber]) throws {
 
         guard floors.value == spotsPerFloor.count else {
             throw ParkingLotError.spotsPerFloorMismatch(
@@ -12,7 +12,7 @@ public class ParkingLot {
         self.floors = floors
 
         self.parkingSpots = spotsPerFloor.map { spotCount in
-            Array(repeating: nil, count: spotCount)
+            Array(repeating: nil, count: spotCount.value)
         }
     }
 
@@ -20,24 +20,5 @@ public class ParkingLot {
         case spotsPerFloorMismatch(expected: Int, actual: Int)
     }
 
-
 }
 
-struct FloorCount: Equatable {
-    private let _value: Int
-
-    enum ValidationError: Error {
-        case notPositive(Int)
-    }
-
-    init(_ value: Int) throws {
-        guard value > 0 else { 
-            throw ValidationError.notPositive(value)
-        }
-        self._value = value
-    }
-
-    var value: Int {
-        return _value
-    }
-}
