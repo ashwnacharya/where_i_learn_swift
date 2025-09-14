@@ -6,8 +6,8 @@ final class DomainModelTests: XCTestCase {
     func testInit() {
 
         let floors = try! FloorCount(2)
-        let parking_lot = ParkingLot(floors: floors)
+        let parkingLot = ParkingLot(floors: floors)
         
-        XCTAssertEqual(floors, parking_lot.floors)
+        XCTAssertEqual(floors, parkingLot.floors)
     }
 }

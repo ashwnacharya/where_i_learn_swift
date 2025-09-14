@@ -1,5 +1,5 @@
 struct FloorCount: Equatable {
-    private let value: Int
+    private let _value: Int
 
     enum ValidationError: Error {
         case notPositive(Int)
@@ -9,10 +9,10 @@ struct FloorCount: Equatable {
         guard value > 0 else { 
             throw ValidationError.notPositive(value)
         }
-        self.value = value
+        self._value = value
     }
 
-    var Value: Int {
-        return value
+    var value: Int {
+        return _value
     }
 }
