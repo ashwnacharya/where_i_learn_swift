@@ -33,6 +33,24 @@ public class ParkingLot {
         return nil
     }
 
+    public func vacateASpot(receipt: ParkingReceipt) -> Bool {
+
+        let floorIndex = receipt.floor - 1
+        let spotIndex = receipt.spot - 1 
+
+        if floorIndex >= parkingSpots.count || spotIndex >= parkingSpots[floorIndex].count {
+            return false
+        } 
+
+        if parkingSpots[floorIndex][spotIndex] == receipt.car {
+            parkingSpots[floorIndex][spotIndex] = nil
+            return true
+        }
+        else {
+            return false
+        }
+    }
+
     enum ParkingLotError: Error {
         case spotsPerFloorMismatch(expected: Int, actual: Int)
     }
