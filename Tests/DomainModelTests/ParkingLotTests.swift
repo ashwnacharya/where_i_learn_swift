@@ -4,7 +4,10 @@ import XCTest
 final class DomainModelTests: XCTestCase {
 
     func testInit() {
-        let parking_lot = ParkingLot()
-        XCTAssertNotNil(parking_lot)
+
+        let floors = try! FloorCount(2)
+        let parking_lot = ParkingLot(floors: floors)
+        
+        XCTAssertEqual(floors, parking_lot.floors)
     }
 }
