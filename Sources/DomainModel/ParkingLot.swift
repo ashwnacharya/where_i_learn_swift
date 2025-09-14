@@ -24,7 +24,8 @@ public class ParkingLot {
                 return ParkingReceipt (
                     floor: try! PositiveNumber(floor_number + 1),
                     spot: try! PositiveNumber(spot_number + 1),
-                    startTime: Date()
+                    startTime: Date(),
+                    car: car
                 )
             }
         }
@@ -41,11 +42,13 @@ public struct ParkingReceipt {
     private let _floor: PositiveNumber
     private let _spot: PositiveNumber
     private let _startTime: Date
+    private let _car: Car
 
-    init(floor: PositiveNumber, spot: PositiveNumber, startTime: Date) {
+    init(floor: PositiveNumber, spot: PositiveNumber, startTime: Date, car: Car) {
         _floor = floor
         _spot = spot
         _startTime = startTime
+        _car = car
     }
 
     var floor: Int {
@@ -58,6 +61,10 @@ public struct ParkingReceipt {
 
     var startTime: Date {
         get { return _startTime}
+    }
+
+    var car: Car {
+        get { return _car}
     }
 
 }

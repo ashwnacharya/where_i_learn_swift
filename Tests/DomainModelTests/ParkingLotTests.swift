@@ -42,17 +42,20 @@ final class DomainModelTests: XCTestCase {
         let receipt1 = parkingLot.parkACar(car: car1)
         XCTAssertEqual(receipt1?.floor, 1)
         XCTAssertEqual(receipt1?.spot, 1)
+        XCTAssertEqual(receipt1?.car, car1)
 
 
         let car2 = Car(colour: "red", licencePlate: try! LicensePlate("KA02MM5678"))
         let receipt2 = parkingLot.parkACar(car: car2)
         XCTAssertEqual(receipt2?.floor, 1)
         XCTAssertEqual(receipt2?.spot, 2)
+        XCTAssertEqual(receipt2?.car, car2)
 
         let car3 = Car(colour: "white", licencePlate: try! LicensePlate("KA02MM7777"))
         let receipt3 = parkingLot.parkACar(car: car3)
         XCTAssertEqual(receipt3?.floor, 2)
         XCTAssertEqual(receipt3?.spot, 1)
+        XCTAssertEqual(receipt3?.car, car3)
 
         let car4 = Car(colour: "yellow", licencePlate: try! LicensePlate("KA02MM7864"))
         let receipt4 = parkingLot.parkACar(car: car4)
