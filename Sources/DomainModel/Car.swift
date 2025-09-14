@@ -1,15 +1,15 @@
-struct Car {
+public struct Car: Equatable {
     let colour: String
     let licencePlate: LicensePlate
 }
 
-struct LicensePlate: Equatable {
+public struct LicensePlate: Equatable {
 
     enum ValidationError: Error {
         case invalidLicensePlate(String)
     }
 
-    let _value: String
+    private let _value: String
 
     init(_ value: String) throws {
         let regex = /^[A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{4}$/
@@ -21,7 +21,7 @@ struct LicensePlate: Equatable {
         self._value = value
     }
 
-    var Value: String {
+    var value: String {
         get { return _value }
     }
 }

@@ -20,4 +20,11 @@ final class DomainModelTests: XCTestCase {
         XCTAssertEqual(car.colour, colour)
         XCTAssertEqual(car.licencePlate, licensePlate)
     }
+
+    func testCarsAreEquatable() {
+        let car1 = Car(colour: "blue", licencePlate: try! LicensePlate("KA02MM1234"))
+        let car2 = Car(colour: "blue", licencePlate: try! LicensePlate("KA02MM1234"))
+
+        XCTAssertEqual(car1, car2)
+    }
 }
