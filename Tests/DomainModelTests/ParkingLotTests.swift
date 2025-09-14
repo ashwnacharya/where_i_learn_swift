@@ -3,11 +3,21 @@ import XCTest
 
 final class DomainModelTests: XCTestCase {
 
-    func testInit() {
+    func testInitParkingLot() {
 
         let floors = try! FloorCount(2)
         let parkingLot = ParkingLot(floors: floors)
         
         XCTAssertEqual(floors, parkingLot.floors)
+    }
+
+    func testInitCar() {
+        let colour = "White"
+        let licensePlate = try! LicensePlate("KA02MG3635")
+
+        let car = Car(colour: colour, licencePlate: licensePlate)
+
+        XCTAssertEqual(car.colour, colour)
+        XCTAssertEqual(car.licencePlate, licensePlate)
     }
 }

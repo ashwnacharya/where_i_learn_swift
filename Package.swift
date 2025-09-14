@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "ParkingLot",
     platforms: [
-        .macOS(.v10_15)
+        .macOS(.v13)
     ],
     products: [
         .executable(name: "parkinglot-cli", targets: ["CLI"])
